@@ -1,0 +1,41 @@
+# ---- secrets / config ----
+.env
+.env.local
+*.pem
+*.key
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- runtime data ----
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite3
+reports/generated/*
+!reports/generated/.gitkeep
+
+# ---- node (optional React variant) ----
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+CONTINUE.md
+PROGRESS.md

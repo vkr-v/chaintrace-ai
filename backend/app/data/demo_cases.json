@@ -1,0 +1,238 @@
+{
+  "dataset_version": "0.9.0-prototype",
+  "data_origin": "DEMO_SYNTHETIC",
+  "disclaimer": "ALL data in this file is SYNTHETIC and was created for the SIH26182 demonstration of ChainTrace AI. No address, transaction hash, amount or timestamp here corresponds to real blockchain activity. Demo mode exists so the platform can be demonstrated without external API keys.",
+  "timeline_base": "2026-06-01T00:00:00Z",
+  "unknown_source_address": "0x1111000000000000000000000000000000000fff",
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "title": "Strong direct Binance association",
+      "summary": "Suspect wallet deposits repeatedly and directly into a Binance-associated deposit address. Weak secondary links to Coinbase and Kraken exist.",
+      "expected_outcome": "Binance ranked first with STRONG attribution strength; alternatives ranked far below.",
+      "wallet": "0xa1000000000000000000000000000000000000c1",
+      "chain": "ethereum",
+      "funding_usd": 96000,
+      "funding_tx_count": 4,
+      "paths": [
+        {
+          "vasp_id": "binance",
+          "target_address": "0xb1de0051000000000000000000000000000000d1",
+          "intermediaries": [],
+          "tx_count": 46,
+          "total_usd": 84000,
+          "token": "USDT",
+          "start_offset_hours": 24,
+          "span_hours": 700
+        },
+        {
+          "vasp_id": "coinbase",
+          "target_address": "0xc0de0051000000000000000000000000000000d1",
+          "intermediaries": [
+            "0xaa01000000000000000000000000000000000101",
+            "0xaa02000000000000000000000000000000000102"
+          ],
+          "tx_count": 5,
+          "total_usd": 6200,
+          "token": "USDT",
+          "start_offset_hours": 96,
+          "span_hours": 400
+        },
+        {
+          "vasp_id": "kraken",
+          "target_address": "0xa4de005100000000000000000000000000000bd1",
+          "intermediaries": [
+            "0xaa03000000000000000000000000000000000103",
+            "0xaa04000000000000000000000000000000000104"
+          ],
+          "tx_count": 2,
+          "total_usd": 1500,
+          "token": "ETH",
+          "start_offset_hours": 200,
+          "span_hours": 300
+        }
+      ],
+      "risk_paths": []
+    },
+    {
+      "case_id": "CASE-002",
+      "title": "Multiple VASP exposure",
+      "summary": "Suspect wallet deposits directly to a Coinbase-associated address while also moving larger volume indirectly towards Binance through two intermediaries.",
+      "expected_outcome": "Coinbase ranked first because of the direct deposit relationship; Binance a strong second on volume despite greater path distance.",
+      "wallet": "0xa2000000000000000000000000000000000000c2",
+      "chain": "ethereum",
+      "funding_usd": 260000,
+      "funding_tx_count": 6,
+      "paths": [
+        {
+          "vasp_id": "coinbase",
+          "target_address": "0xc0de0051000000000000000000000000000000d1",
+          "intermediaries": [],
+          "tx_count": 12,
+          "total_usd": 31000,
+          "token": "USDC",
+          "start_offset_hours": 30,
+          "span_hours": 500
+        },
+        {
+          "vasp_id": "binance",
+          "target_address": "0xb1de0052000000000000000000000000000000d2",
+          "intermediaries": [
+            "0xab01000000000000000000000000000000000201"
+          ],
+          "tx_count": 40,
+          "total_usd": 198000,
+          "token": "USDT",
+          "start_offset_hours": 12,
+          "span_hours": 640
+        },
+        {
+          "vasp_id": "kraken",
+          "target_address": "0xa4de005100000000000000000000000000000bd1",
+          "intermediaries": [
+            "0xab02000000000000000000000000000000000202",
+            "0xab03000000000000000000000000000000000203"
+          ],
+          "tx_count": 6,
+          "total_usd": 9000,
+          "token": "ETH",
+          "start_offset_hours": 150,
+          "span_hours": 420
+        }
+      ],
+      "risk_paths": []
+    },
+    {
+      "case_id": "CASE-003",
+      "title": "Ambiguous attribution",
+      "summary": "Suspect wallet reaches three different VASP-associated addresses at the same path distance with comparable activity. No single association dominates.",
+      "expected_outcome": "Three candidates with close scores and MODERATE/WEAK strength. Investigator must treat the result as ambiguous.",
+      "wallet": "0xa3000000000000000000000000000000000000c3",
+      "chain": "ethereum",
+      "funding_usd": 70000,
+      "funding_tx_count": 5,
+      "paths": [
+        {
+          "vasp_id": "binance",
+          "target_address": "0xb1a0ce55000000000000000000000000000000a1",
+          "intermediaries": [
+            "0xac01000000000000000000000000000000000301"
+          ],
+          "tx_count": 13,
+          "total_usd": 21000,
+          "token": "USDT",
+          "start_offset_hours": 40,
+          "span_hours": 500
+        },
+        {
+          "vasp_id": "coinbase",
+          "target_address": "0xc0a0ba5e000000000000000000000000000000c1",
+          "intermediaries": [
+            "0xac02000000000000000000000000000000000302"
+          ],
+          "tx_count": 11,
+          "total_usd": 18500,
+          "token": "USDC",
+          "start_offset_hours": 60,
+          "span_hours": 480
+        },
+        {
+          "vasp_id": "kraken",
+          "target_address": "0xa4a0e00000000000000000000000000000000ba1",
+          "intermediaries": [
+            "0xac03000000000000000000000000000000000303"
+          ],
+          "tx_count": 9,
+          "total_usd": 15500,
+          "token": "ETH",
+          "start_offset_hours": 80,
+          "span_hours": 460
+        }
+      ],
+      "risk_paths": []
+    },
+    {
+      "case_id": "CASE-004",
+      "title": "High-risk exposure with layering",
+      "summary": "Suspect wallet receives funds, moves them rapidly through a mixer and a sanctioned address, and finally layers value towards a Binance-associated address across three hops. Also touches an unlicensed P2P desk.",
+      "expected_outcome": "CRITICAL risk score driven by mixer, sanctions and rapid-movement signals. The strongest association is the unlicensed P2P desk (direct), with Binance ranked second at greater path distance.",
+      "wallet": "0xa4000000000000000000000000000000000000c4",
+      "chain": "ethereum",
+      "funding_usd": 150000,
+      "funding_tx_count": 3,
+      "rapid_movement": true,
+      "paths": [
+        {
+          "vasp_id": "binance",
+          "target_address": "0xb1de0052000000000000000000000000000000d2",
+          "intermediaries": [
+            "0xad01000000000000000000000000000000000401",
+            "0xad02000000000000000000000000000000000402"
+          ],
+          "tx_count": 18,
+          "total_usd": 64000,
+          "token": "USDT",
+          "start_offset_hours": 6,
+          "span_hours": 240
+        },
+        {
+          "vasp_id": "localp2p",
+          "target_address": "0x0d1e5c0000000000000000000000000000000901",
+          "intermediaries": [],
+          "tx_count": 7,
+          "total_usd": 22000,
+          "token": "USDT",
+          "start_offset_hours": 20,
+          "span_hours": 180
+        }
+      ],
+      "risk_paths": [
+        {
+          "entity_address": "0x00deadbeef000000000000000000000000001111",
+          "intermediaries": [],
+          "tx_count": 9,
+          "total_usd": 48000,
+          "token": "ETH",
+          "start_offset_hours": 2,
+          "span_hours": 60
+        },
+        {
+          "entity_address": "0x5a4c1104ed0000000000000000000000000005a1",
+          "intermediaries": [
+            "0xad03000000000000000000000000000000000403"
+          ],
+          "tx_count": 4,
+          "total_usd": 26000,
+          "token": "USDT",
+          "start_offset_hours": 8,
+          "span_hours": 90
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-005",
+      "title": "No useful VASP attribution",
+      "summary": "Suspect wallet only interacts with unlabelled peer wallets. The platform must report that no strong VASP association was found instead of inventing one.",
+      "expected_outcome": "attribution_found = false, no nearest VASP, explicit NO_ATTRIBUTION reason.",
+      "wallet": "0xa5000000000000000000000000000000000000c5",
+      "chain": "ethereum",
+      "funding_usd": 12000,
+      "funding_tx_count": 2,
+      "paths": [],
+      "risk_paths": [],
+      "unlabelled_paths": [
+        {
+          "target_address": "0xae01000000000000000000000000000000000501",
+          "intermediaries": [
+            "0xae02000000000000000000000000000000000502"
+          ],
+          "tx_count": 6,
+          "total_usd": 8000,
+          "token": "ETH",
+          "start_offset_hours": 30,
+          "span_hours": 300
+        }
+      ]
+    }
+  ]
+}

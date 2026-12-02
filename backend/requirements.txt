@@ -1,0 +1,22 @@
+# ChainTrace AI - backend dependencies
+#
+# IMPORTANT: the prototype runs with ZERO external dependencies.
+#   python3 backend/main.py --stdlib
+# uses only the Python standard library (http.server + sqlite3 + urllib).
+#
+# The packages below are OPTIONAL. Installing them switches the same API onto
+# FastAPI + uvicorn (interactive OpenAPI docs at /docs, ASGI server).
+#
+#   pip install -r backend/requirements.txt
+#   python3 backend/main.py            # auto-detects FastAPI
+#
+# Pinned versions for reproducibility.
+
+fastapi==0.115.6
+uvicorn==0.34.0
+
+# Nothing else is required:
+#   - HTTP calls to providers use urllib (stdlib)
+#   - persistence uses sqlite3 (stdlib)
+#   - config parsing uses a small built-in .env reader (no python-dotenv)
+#   - tests use unittest (stdlib); pytest is not required

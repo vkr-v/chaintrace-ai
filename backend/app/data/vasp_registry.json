@@ -1,0 +1,193 @@
+{
+  "registry_version": "0.9.0-prototype",
+  "disclaimer": "PROTOTYPE REGISTRY - NOT COMPREHENSIVE. All addresses in this file are SYNTHETIC placeholders created for the SIH demonstration. They are NOT real blockchain addresses and must never be treated as real VASP attribution data. In production this registry would be populated from licensed intelligence providers (Chainalysis / TRM / Elliptic / Arkham) and lawful VASP disclosures.",
+  "vasps": [
+    {
+      "vasp_id": "binance",
+      "name": "Binance",
+      "category": "centralized_exchange",
+      "jurisdiction": "GLOBAL",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.9,
+      "notes": "Synthetic demo addresses. Structure mirrors how a real registry would store hot wallets and deposit addresses.",
+      "addresses": [
+        {
+          "address": "0xb1a0ce55000000000000000000000000000000a1",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.9
+        },
+        {
+          "address": "0xb1de0051000000000000000000000000000000d1",
+          "chain": "ethereum",
+          "role": "deposit_address",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.85
+        },
+        {
+          "address": "0xb1de0052000000000000000000000000000000d2",
+          "chain": "ethereum",
+          "role": "deposit_address",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.8
+        }
+      ]
+    },
+    {
+      "vasp_id": "coinbase",
+      "name": "Coinbase",
+      "category": "centralized_exchange",
+      "jurisdiction": "US",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.9,
+      "notes": "Synthetic demo addresses.",
+      "addresses": [
+        {
+          "address": "0xc0a0ba5e000000000000000000000000000000c1",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.9
+        },
+        {
+          "address": "0xc0de0051000000000000000000000000000000d1",
+          "chain": "ethereum",
+          "role": "deposit_address",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.82
+        }
+      ]
+    },
+    {
+      "vasp_id": "kraken",
+      "name": "Kraken",
+      "category": "centralized_exchange",
+      "jurisdiction": "US",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.85,
+      "notes": "Synthetic demo addresses.",
+      "addresses": [
+        {
+          "address": "0xa4a0e00000000000000000000000000000000ba1",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.85
+        },
+        {
+          "address": "0xa4de005100000000000000000000000000000bd1",
+          "chain": "ethereum",
+          "role": "deposit_address",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.75
+        }
+      ]
+    },
+    {
+      "vasp_id": "okx",
+      "name": "OKX",
+      "category": "centralized_exchange",
+      "jurisdiction": "GLOBAL",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.8,
+      "notes": "Synthetic demo addresses.",
+      "addresses": [
+        {
+          "address": "0x0c0a0e0000000000000000000000000000000e11",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.8
+        },
+        {
+          "address": "0x0cde00510000000000000000000000000000e1d1",
+          "chain": "ethereum",
+          "role": "deposit_address",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.7
+        }
+      ]
+    },
+    {
+      "vasp_id": "upbit",
+      "name": "Upbit",
+      "category": "centralized_exchange",
+      "jurisdiction": "KR",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.75,
+      "notes": "Synthetic demo addresses.",
+      "addresses": [
+        {
+          "address": "0x0b0b1e0000000000000000000000000000000f11",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.75
+        }
+      ]
+    },
+    {
+      "vasp_id": "localp2p",
+      "name": "Unlicensed P2P Desk (synthetic)",
+      "category": "high_risk_service",
+      "jurisdiction": "UNKNOWN",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.55,
+      "notes": "Represents a high-risk / unlicensed service. Synthetic demo address.",
+      "addresses": [
+        {
+          "address": "0x0d1e5c0000000000000000000000000000000901",
+          "chain": "ethereum",
+          "role": "hot_wallet",
+          "source": "local_registry_synthetic",
+          "source_confidence": 0.55
+        }
+      ]
+    }
+  ],
+  "risk_entities": [
+    {
+      "entity_id": "mixer_alpha",
+      "name": "Mixer Service (synthetic)",
+      "entity_type": "mixer",
+      "category": "mixer",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.7,
+      "addresses": [
+        {
+          "address": "0x00deadbeef000000000000000000000000001111",
+          "chain": "ethereum"
+        }
+      ]
+    },
+    {
+      "entity_id": "sanctioned_alpha",
+      "name": "Sanctioned Address (synthetic)",
+      "entity_type": "sanctioned",
+      "category": "sanctioned",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.8,
+      "addresses": [
+        {
+          "address": "0x5a4c1104ed0000000000000000000000000005a1",
+          "chain": "ethereum"
+        }
+      ]
+    },
+    {
+      "entity_id": "scam_alpha",
+      "name": "Reported Fraud Wallet (synthetic)",
+      "entity_type": "high_risk_service",
+      "category": "fraud_report",
+      "source": "local_registry_synthetic",
+      "source_confidence": 0.6,
+      "addresses": [
+        {
+          "address": "0xfa11ed0000000000000000000000000000000f01",
+          "chain": "ethereum"
+        }
+      ]
+    }
+  ]
+}

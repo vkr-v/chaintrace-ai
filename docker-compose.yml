@@ -1,0 +1,27 @@
+# ChainTrace AI - one service, no microservices.
+#
+#   docker compose up --build
+#   open http://localhost:8000/
+
+services:
+  chaintrace:
+    build: .
+    image: chaintrace-ai:prototype
+    container_name: chaintrace-ai
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8000"
+      # Demo mode: works with no API keys. Set to alchemy/bitquery for live data.
+      PROVIDER: ${PROVIDER:-mock}
+      INTELLIGENCE_PROVIDER: ${INTELLIGENCE_PROVIDER:-none}
+      ALCHEMY_API_KEY: ${ALCHEMY_API_KEY:-}
+      BITQUERY_API_KEY: ${BITQUERY_API_KEY:-}
+      DATABASE_URL: sqlite:///./data/chaintrace.db
+      MAX_HOPS: "3"
+    volumes:
+      - ./data:/app/data
+      - ./reports/generated:/app/reports/generated
+    restart: unless-stopped

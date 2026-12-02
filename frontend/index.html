@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ChainTrace AI — VASP Attribution Platform | CIPHER NOVA</title>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">CT</div>
+    <div>
+      <h1>ChainTrace AI</h1>
+      <div class="tag">SIH26182 &middot; Team CIPHER NOVA &middot; VASP Attribution Platform</div>
+    </div>
+  </div>
+  <div class="topbar-right" id="status-pills">
+    <span class="pill" id="pill-health">connecting…</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="disclaimer-bar">
+    <b>Association &ne; Ownership.</b>
+    VASP association is an investigative lead based on available blockchain evidence. It does not
+    establish wallet ownership, beneficial ownership or customer identity.
+  </div>
+
+  <div id="error-slot"></div>
+
+  <!-- ------------------------------------------------------------ query --- -->
+  <section class="panel">
+    <h2>SAHYOG Case Intake <span class="sub">POST /api/v1/investigations/analyze</span></h2>
+    <div class="body">
+      <form class="query" id="analyze-form" autocomplete="off">
+        <div>
+          <label for="case_id">Case ID</label>
+          <input id="case_id" name="case_id" value="CASE-001" required/>
+        </div>
+        <div>
+          <label for="wallet">Suspect Wallet Address</label>
+          <input id="wallet" name="wallet" class="mono"
+                 value="0xa1000000000000000000000000000000000000c1"
+                 placeholder="0x…" required/>
+        </div>
+        <div>
+          <label for="chain">Blockchain</label>
+          <select id="chain" name="chain">
+            <option value="ethereum">Ethereum</option>
+            <option value="bitcoin" disabled>Bitcoin (future)</option>
+            <option value="tron" disabled>Tron (future)</option>
+            <option value="solana" disabled>Solana (future)</option>
+          </select>
+        </div>
+        <div>
+          <label for="max_hops">Max Hops</label>
+          <select id="max_hops" name="max_hops">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" id="run-btn">Trace &amp; Attribute</button>
+        </div>
+      </form>
+
+      <div class="demo-row" id="demo-row">
+        <span class="small muted nowrap">Demo cases:</span>
+        <span class="small muted">loading…</span>
+      </div>
+      <div class="small muted" id="demo-note" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- results -- -->
+  <div id="empty-state" class="notice">
+    Submit a case above to run the ChainTrace AI pipeline:
+    wallet validation &rarr; provider ingestion &rarr; normalization &rarr; graph construction &rarr;
+    fund-flow tracing &rarr; VASP candidate discovery &rarr; attribution scoring &rarr; risk scoring &rarr;
+    evidence &rarr; report.
+  </div>
+
+  <div id="results" class="hidden">
+
+    <div id="warn-slot"></div>
+
+    <!-- case header -->
+    <section class="panel">
+      <h2>Case Overview <span class="sub" id="analysis-meta"></span></h2>
+      <div class="body">
+        <div class="kpis" id="case-kpis"></div>
+      </div>
+    </section>
+
+    <!-- findings -->
+    <section class="panel">
+      <h2>Attribution &amp; Risk Findings <span class="sub">deterministic, explainable scores — not probabilities</span></h2>
+      <div class="body">
+        <div class="kpis" id="finding-kpis"></div>
+        <p class="small muted" id="attribution-reason" style="margin:14px 0 0"></p>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <!-- fund flow graph -->
+      <section class="panel">
+        <h2>Fund-Flow Graph <span class="sub" id="graph-meta"></span></h2>
+        <div class="body">
+          <div class="graph-wrap"><svg class="flow" id="graph-svg" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div class="legend">
+            <span><i style="background:#ff5c5c"></i>Suspect wallet</span>
+            <span><i style="background:#8496ab"></i>Intermediary wallet</span>
+            <span><i style="background:#3ddc97"></i>VASP / deposit address</span>
+            <span><i style="background:#ffb454"></i>High-risk entity</span>
+          </div>
+          <div class="small muted" style="margin-top:10px" id="path-text"></div>
+        </div>
+      </section>
+
+      <!-- vasp ranking -->
+      <section class="panel">
+        <h2>VASP Ranking <span class="sub">alternatives are always shown</span></h2>
+        <div class="body" style="padding:0">
+          <div class="scroll">
+            <table id="ranking-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>VASP</th><th class="num">Score</th><th>Strength</th>
+                  <th>Assoc.</th><th class="num">Hops</th><th class="num">Tx</th><th class="num">Volume</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <!-- evidence -->
+      <section class="panel">
+        <h2>Evidence <span class="sub" id="evidence-count"></span></h2>
+        <div class="body"><div class="scroll" id="evidence-list"></div></div>
+      </section>
+
+      <!-- risk signals -->
+      <section class="panel">
+        <h2>Risk Signals <span class="sub" id="risk-coverage"></span></h2>
+        <div class="body" style="padding:0">
+          <div class="scroll">
+            <table id="risk-table">
+              <thead><tr><th>Signal</th><th>Status</th><th class="num">Value</th><th class="num">Weight</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="body small muted" id="risk-note"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <!-- timeline -->
+      <section class="panel">
+        <h2>Transaction Timeline <span class="sub" id="timeline-count"></span></h2>
+        <div class="body"><div class="scroll" id="timeline-list"></div></div>
+      </section>
+
+      <!-- provenance -->
+      <section class="panel">
+        <h2>Source Provenance <span class="sub">never fabricated</span></h2>
+        <div class="body" style="padding:0">
+          <div class="scroll">
+            <table id="provenance-table">
+              <thead><tr><th>Provider</th><th>Source</th><th>Address / Tx</th><th>Reason</th><th>Origin</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- report -->
+    <section class="panel">
+      <h2>Investigation Report <span class="sub">POST /api/v1/reports/{case_id}</span></h2>
+      <div class="body">
+        <p class="small muted" id="narrative"></p>
+        <div class="demo-row">
+          <button class="small" id="btn-report-pdf">Download PDF Report</button>
+          <button class="small ghost" id="btn-report-html">Open HTML Report</button>
+          <button class="small ghost" id="btn-report-json">Download JSON Report</button>
+          <button class="small ghost" id="btn-report-text">View Text Report</button>
+          <button class="small ghost" id="btn-raw-json">View Raw API Response</button>
+        </div>
+        <pre id="raw-output" class="hidden mono small"
+             style="margin-top:14px;max-height:340px;overflow:auto;background:#0b1017;border:1px solid #1b2836;border-radius:8px;padding:14px;white-space:pre-wrap;word-break:break-word"></pre>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  ChainTrace AI — provider-agnostic blockchain investigation and VASP attribution platform ·
+  Team CIPHER NOVA · SIH26182<br/>
+  Results are investigative leads intended to support lawful information requests to VASPs.
+  Attribution and risk values are deterministic prototype scores, not calibrated probabilities.
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
